@@ -11,7 +11,7 @@ CREATE TABLE kitoblar
     narx        NUMERIC(8, 2) CHECK ( narx > 0 ),
     sahifa_soni INTEGER CHECK ( sahifa_soni > 0 ),
     til         VARCHAR(30) DEFAULT 'uzbek',
-    isbn        VARCHAR(30) UNIQUE,
+    isbn        VARCHAR(20) UNIQUE,
     nashr_yili  INTEGER CHECK ( nashr_yili > 1900 ),
     mavjud      BOOLEAN     DEFAULT TRUE
 );
@@ -19,7 +19,7 @@ CREATE TABLE kitoblar
 
 --3
 INSERT INTO kitoblar(nomi, muallif, narx, sahifa_soni, til, isbn, nashr_yili)
-VALUES ('O‘tkan kunlar', 'Abdulla Qodiriy', 45000, 320, 'uzbek', ISBN001, 1926),
+VALUES ('O‘tkan kunlar', 'Abdulla Qodiriy', 45000, 320, 'uzbek', 'ISBN001', 1926),
        ('Atomic Habits', 'James Clear', 120000, 280, 'english', 'ISBN002', 2018),
        ('Clean Code', 'Robert Martin', 150000, 450, 'english', 'ISBN003', 2008),
        ('Alchemist', 'Paulo Coelho', 90000, 200, 'english', 'ISBN004', 1988),
@@ -264,7 +264,15 @@ SET mavjud = CASE
 
 
 --44
+SELECT nomi, sahifa_soni,
+       CASE
+           WHEN sahifa_soni > 400 THEN 'Qalin kitob'
+           ELSE 'Ortacha kitob'
+           END AS kitob_turi
+FROM kitoblar
+WHERE sahifa_soni > 300;
+
 --45
 DELETE
 FROM kitoblar
-WHERE isbn = 'ISBN001'
+WHERE isbn = 'ISBN001';
