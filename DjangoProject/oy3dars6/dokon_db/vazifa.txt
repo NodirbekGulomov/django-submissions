@@ -1,0 +1,61 @@
+**Onlayn do'kon tizimi (do'kon_db)**
+
+1. dokon_db nomli database yarating va unga ulaning
+2. mahsulotlar nomli jadval yarating, unda quyidagi ustunlar bo'lsin:
+   1. id (primary key, auto increment)
+   2. nomi (varchar)
+   3. kategoriya (varchar)
+   4. narx (decimal)
+   5. mavjud_soni (int)
+   6. sotilgan_soni (int)
+   7. reyting (decimal)
+   8. chegirma (decimal)
+   9. yetkazib_berish_bepul (boolean)
+3. jadvalga quyidagi ma'lumotlarni qo'shing:
+   1. ('Smartfon A1', 'Elektronika', 1200000, 50, 200, 4.5, 10, true)
+   2. ('Noutbuk B2', 'Elektronika', 3500000, 20, 35, 4.7, 15, false)
+   3. ('Kiyim C1', 'Moda', 250000, 100, 60, 4.3, 5, true)
+   4. ('Krossovka D3', 'Moda', 180000, 80, 40, 4.1, 0, true)
+   5. ('Kitob E5', 'Adabiyot', 50000, 200, 150, 4.9, 0, true)
+   6. ('Planshet F6', 'Elektronika', 800000, 30, 25, 4.2, 10, false)
+   7. ('Sham C7', 'Uy', 15000, 500, 300, 4.0, 0, true)
+   8. ('Stol G8', 'Uy', 120000, 40, 15, 3.9, 5, false)
+4. quyidagi so'rovlarni yozing:
+   1. barcha mahsulotlarni chiqarish
+   2. faqat nomi, kategoriya va narxini chiqarish
+   3. narxi 200000 dan yuqori mahsulotlarni topish
+   4. mavjud_soni 50 dan kam mahsulotlarni chiqarish
+   5. reytingi 4 dan yuqori bo'lgan mahsulotlarni chiqarish
+   6. yetkazib_berish_bepul true bo'lgan mahsulotlarni chiqarish
+   7. nomi 'K' harfi bilan boshlanadigan mahsulotlarni chiqarish
+   8. narx bo'yicha kamayish tartibida saralash
+   9. reyting bo'yicha o'sish tartibida saralash
+   10. eng yuqori sotilgan 3 ta mahsulotni chiqarish
+   11. limit + offset ishlatib, 2 ta mahsulotni tashlab keyingi 3 tasini chiqarish
+   12. jami mahsulotlar sonini hisoblash
+   13. o'rtacha narx va reytingni hisoblash
+   14. eng qimmat va eng arzon mahsulotni topish
+   15. jami sotilgan_soni summasini hisoblash
+   16. har bir kategoriya bo'yicha mahsulotlar sonini chiqarish
+   17. har bir kategoriya bo'yicha o'rtacha narxni hisoblash
+   18. faqat o'rtacha reytingi 4.5 dan yuqori bo'lgan kategoriyalarni chiqarish
+   19. 1 tadan kam mahsulot bo'lgan kategoriyalarni chiqarish
+   20. mavjud_soni 20 dan kam bo'lgan mahsulotlarni 50 ga yangilang
+   21. chegirmasi 0 bo'lgan mahsulotlarga 5% chegirma qo'shing
+   22. reytingi 4 dan past mahsulotlarni o'chiring
+   23. yangi ustun qo'shing: yetkazib_berish_vaqti (varchar)
+   24. barcha mahsulotlar uchun yetkazib_berish_vaqti ni '3-5 kun' qilib yangilang
+   25. sotilgan_soni 100 dan yuqori bo'lgan mahsulotlarni alohida chiqarish va ularni "eng ommabop" deb alias bilan nomlang
+
+**ALTER TABLE bo'yicha savollar**
+
+1. mahsulotlar jadvaliga yangi ustun qo'shing: brend (varchar), barcha qiymatlarni 'nomalum' qilib yangilang.
+2. mahsulotlar jadvalidagi narx ustunini decimal(10,2) tipiga o'zgartiring.
+3. mahsulotlar jadvalidagi kategoriya ustunini NOT NULL qilib cheklov qo'shing.
+4. mahsulotlar jadvaliga yangi ustun qo'shing: ombor_id (int) va cheklovni PRIMARY KEY emas, default qiymat 0 qilib belgilang.
+5. mahsulotlar jadvalidagi sotilgan_soni ustunini NOT NULL qilib yangilang.
+6. mahsulotlar jadvalidagi yetkazib_berish_bepul ustunini default qiymati false qilib o'zgartiring.
+7. mahsulotlar jadvaliga yangi ustun qo'shing: yaratilgan_sana (date) va default qiymatini CURRENT_DATE qilib belgilang.
+8. mahsulotlar jadvalidan chegirma ustunini o'chiring.
+9. mahsulotlar jadvalidagi nomi ustuniga UNIQUE cheklov qo'shing, shunda bir xil nomdagi mahsulot bo'lmasin.
+10. mahsulotlar jadvalidagi reyting ustuniga CHECK qo'shing, shunda qiymat faqat 0 dan 5 gacha bo'lsin.
