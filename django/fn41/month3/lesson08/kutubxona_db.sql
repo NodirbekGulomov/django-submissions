@@ -77,10 +77,11 @@ SELECT k.*, m.*
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id;
---8.b - xato (DISTINCT ishlatilmagani uchun, ko'p muallifli kitoblar ro'yxatda takrorlanib chiqadi)
-SELECT DISTINCT k.*
+--8.b
+SELECT k.*
 FROM kitob k
-    JOIN kitob_muallif km ON k.kitob_id = km.kitob_id;
+    JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
+    JOIN muallif m ON m.muallif_id = km.muallif_id;
 --8.c
 SELECT k.nomi AS "Kitob nomi"
 FROM kitob k
@@ -88,14 +89,14 @@ FROM kitob k
     JOIN muallif m ON m.muallif_id = km.muallif_id
 WHERE m.ism = 'Ali'
     AND m.familiya = 'Karimov';
---8.d - xato (GROUP BY da Select dagi agregat bo'lmagan ustunlar, ya'ni m.ism va m.familiya qatnashishi kerak)
+--8.d
 SELECT m.ism AS "Muallif ismi",
     m.familiya AS "Muallif familiyasi",
     COUNT(*) AS "Kitoblar soni"
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id
-GROUP BY m.muallif_id, m.ism, m.familiya;
+GROUP BY m.muallif_id;
 --8.e
 SELECT k.*, m.*
 FROM kitob k
@@ -107,8 +108,8 @@ SELECT k.*, m.*
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id
-ORDER BY k.sahifalar_soni DESC;
---8.g - xato (GROUP BY da Select dagi barcha oddiy ustunlar qo'shilishi kerak)
+ORDER BY sahifalar_soni DESC;
+--8.g
 SELECT m.ism AS "Muallif ismi",
     m.familiya AS "Muallif familiyasi",
     m.tugilgan_yil AS "Muallif tugilgan yili",
@@ -116,30 +117,25 @@ SELECT m.ism AS "Muallif ismi",
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id
-GROUP BY m.muallif_id, m.ism, m.familiya, m.tugilgan_yil;
+GROUP BY m.muallif_id;
 --8.h
 SELECT k.*, m.*
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id
 WHERE k.janr = 'Texnologiya';
---8.i - xato (GROUP BY ro'yxatida k.nomi ham bo'lishi standart bo'yicha talab qilinadi)
+--8.i
 SELECT k.nomi AS "Kitob nomi",
     STRING_AGG(m.ism || ' ' || m.familiya, ', ' ORDER BY m.ism) AS "Mualliflar"
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id
-GROUP BY k.kitob_id, k.nomi;
---8.j - xato (GROUP BY k.kitob_id ishlatilganda m.ism va m.familiyani Select qilib bo'lmaydi. Subquery ishlatish qulayroq va to'g'ri)
+GROUP BY k.kitob_id;
+--8.j
 SELECT k.nomi AS "Kitob nomi",
     m.ism AS "Muallif ismi",
     m.familiya AS "Muallif familiyasi"
 FROM kitob k
     JOIN kitob_muallif km ON k.kitob_id = km.kitob_id
     JOIN muallif m ON m.muallif_id = km.muallif_id
-WHERE k.kitob_id IN (
-    SELECT kitob_id
-    FROM kitob_muallif
-    GROUP BY kitob_id
-    HAVING COUNT(muallif_id) = 1
-);
+GROUP BY k.kitob_id HAVING COUNT(*) = 1;
