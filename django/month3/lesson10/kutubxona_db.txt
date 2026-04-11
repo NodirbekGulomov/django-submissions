@@ -1,0 +1,1041 @@
+postgres=# -- 1
+postgres=# create database kutubxona_db;
+CREATE DATABASE
+postgres=# \c kutubxona_db
+You are now connected to database "kutubxona_db" as user "postgres".
+kutubxona_db=# -- 2
+kutubxona_db=# create table kitoblar (
+kutubxona_db(# id serial primary key,
+kutubxona_db(# nom varchar(100) not null,
+kutubxona_db(# muallif varchar(100) not null,
+kutubxona_db(# janr varchar(50),
+kutubxona_db(# narx decimal(10, 2) check (narx > 0),
+kutubxona_db(# soni int defalut 0 check (soni >= 0),
+kutubxona_db(# chop_sana date,
+kutubxona_db(# til varchar(30) defalut 'O‘zbek',
+kutubxona_db(# nashriyot_id int,
+kutubxona_db(# yaratilgan_vaqt timestamp default current_timestamp);
+ERROR:  syntax error at or near "defalut"
+LINE 7: soni int defalut 0 check (soni >= 0),
+                 ^
+kutubxona_db=# -- 2
+kutubxona_db=# create table kitoblar (
+kutubxona_db(# id serial primary key,
+kutubxona_db(# nom varchar(100) not null,
+kutubxona_db(# muallif varchar(100) not null,
+kutubxona_db(# janr varchar(50),
+kutubxona_db(# narx decimal(10, 2) check (narx > 0),
+kutubxona_db(# soni int defalut 0 check (soni >= 0),
+kutubxona_db(# chop_sana date,
+kutubxona_db(# til varchar(30) defalut 'O‘zbek',
+kutubxona_db(# nashriyot_id int,
+kutubxona_db(# yaratilgan_vaqt timestamp default current_timestamp);
+ERROR:  syntax error at or near "defalut"
+LINE 7: soni int defalut 0 check (soni >= 0),
+                 ^
+kutubxona_db=# -- 2
+kutubxona_db=# create table kitoblar (
+kutubxona_db(# id serial primary key,
+kutubxona_db(# nom varchar(100) not null,
+kutubxona_db(# muallif varchar(100) not null,
+kutubxona_db(# janr varchar(50),
+kutubxona_db(# narx decimal(10, 2) check (narx > 0),
+kutubxona_db(# soni int default 0 check (soni >= 0),
+kutubxona_db(# chop_sana date,
+kutubxona_db(# til varchar(30) defalut 'O‘zbek',
+kutubxona_db(# nashriyot_id int,
+kutubxona_db(# yaratilgan_vaqt timestamp default current_timestamp);
+ERROR:  syntax error at or near "defalut"
+LINE 9: til varchar(30) defalut 'O`zbek',
+                        ^
+kutubxona_db=# -- 2
+kutubxona_db=# create table kitoblar (
+kutubxona_db(# id serial primary key,
+kutubxona_db(# nom varchar(100) not null,
+kutubxona_db(# muallif varchar(100) not null,
+kutubxona_db(# janr varchar(50),
+kutubxona_db(# narx decimal(10, 2) check (narx > 0),
+kutubxona_db(# soni int default 0 check (soni >= 0),
+kutubxona_db(# chop_sana date,
+kutubxona_db(# til varchar(30) default 'O‘zbek',
+kutubxona_db(# nashriyot_id int,
+kutubxona_db(# yaratilgan_vaqt timestamp default current_timestamp);
+CREATE TABLE
+kutubxona_db=# \ d kitoblar
+invalid command \
+Try \? for help.
+kutubxona_db=# \d kitoblar
+                                           Table "public.kitoblar"
+     Column      |            Type             | Collation | Nullable |               Default
+-----------------+-----------------------------+-----------+----------+--------------------------------------
+ id              | integer                     |           | not null | nextval('kitoblar_id_seq'::regclass)
+ nom             | character varying(100)      |           | not null |
+ muallif         | character varying(100)      |           | not null |
+ janr            | character varying(50)       |           |          |
+ narx            | numeric(10,2)               |           |          |
+ soni            | integer                     |           |          | 0
+ chop_sana       | date                        |           |          |
+ til             | character varying(30)       |           |          | 'O`zbek'::character varying
+ nashriyot_id    | integer                     |           |          |
+ yaratilgan_vaqt | timestamp without time zone |           |          | CURRENT_TIMESTAMP
+Indexes:
+    "kitoblar_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "kitoblar_narx_check" CHECK (narx > 0::numeric)
+    "kitoblar_soni_check" CHECK (soni >= 0)
+
+
+kutubxona_db=# -- 3
+kutubxona_db=# create table nashriyotlar (
+kutubxona_db(# id serial primary key;
+kutubxona_db(# );
+ERROR:  syntax error at or near ";"
+LINE 2: id serial primary key;
+                             ^
+kutubxona_db=# -- 3
+kutubxona_db=# create table nashriyotlar (
+kutubxona_db(# id serial primary key,
+kutubxona_db(# nomi varchar(100) unique not null,
+kutubxona_db(# shahar varchar(50));
+CREATE TABLE
+kutubxona_db=# \d nashriyotlar
+                                    Table "public.nashriyotlar"
+ Column |          Type          | Collation | Nullable |                 Default
+--------+------------------------+-----------+----------+------------------------------------------
+ id     | integer                |           | not null | nextval('nashriyotlar_id_seq'::regclass)
+ nomi   | character varying(100) |           | not null |
+ shahar | character varying(50)  |           |          |
+Indexes:
+    "nashriyotlar_pkey" PRIMARY KEY, btree (id)
+    "nashriyotlar_nomi_key" UNIQUE CONSTRAINT, btree (nomi)
+
+
+kutubxona_db=# -- 4
+kutubxona_db=# alter table kitoblar add constraint fk_nashriyotlar foreign key(nashiryot_id)
+kutubxona_db-# asdfwe']][[0909;
+kutubxona_db'# ';
+ERROR:  syntax error at or near "asdfwe"
+LINE 2: asdfwe']][[0909;
+        ^
+kutubxona_db=# -- 4
+kutubxona_db=# alter table kitoblar
+kutubxona_db-# add constraint fk_nashiryotlar
+kutubxona_db-# foreign key (nashiryot_id)
+kutubxona_db-# references nashiryotlar(id);
+ERROR:  relation "nashiryotlar" does not exist
+kutubxona_db=# -- 4
+kutubxona_db=# alter table kitoblar
+kutubxona_db-# add constraint fk_nashriyotlar
+kutubxona_db-# foreign key (nashiryot_id)
+kutubxona_db-# references nashriyotlar(id);
+ERROR:  column "nashiryot_id" referenced in foreign key constraint does not exist
+kutubxona_db=# -- 4
+kutubxona_db=# alter table kitoblar
+kutubxona_db-# add constraint fk_nashriyotlar
+kutubxona_db-# foreign key (nashriyot_id)
+kutubxona_db-# references nashriyotlar(id);
+ALTER TABLE
+kutubxona_db=# \d kitoblar
+                                           Table "public.kitoblar"
+     Column      |            Type             | Collation | Nullable |               Default
+-----------------+-----------------------------+-----------+----------+--------------------------------------
+ id              | integer                     |           | not null | nextval('kitoblar_id_seq'::regclass)
+ nom             | character varying(100)      |           | not null |
+ muallif         | character varying(100)      |           | not null |
+ janr            | character varying(50)       |           |          |
+ narx            | numeric(10,2)               |           |          |
+ soni            | integer                     |           |          | 0
+ chop_sana       | date                        |           |          |
+ til             | character varying(30)       |           |          | 'O`zbek'::character varying
+ nashriyot_id    | integer                     |           |          |
+ yaratilgan_vaqt | timestamp without time zone |           |          | CURRENT_TIMESTAMP
+Indexes:
+    "kitoblar_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "kitoblar_narx_check" CHECK (narx > 0::numeric)
+    "kitoblar_soni_check" CHECK (soni >= 0)
+Foreign-key constraints:
+    "fk_nashriyotlar" FOREIGN KEY (nashriyot_id) REFERENCES nashriyotlar(id)
+
+
+kutubxona_db=# \d nashiryotlar
+Did not find any relation named "nashiryotlar".
+kutubxona_db=# \d nashriyotlar
+                                    Table "public.nashriyotlar"
+ Column |          Type          | Collation | Nullable |                 Default
+--------+------------------------+-----------+----------+------------------------------------------
+ id     | integer                |           | not null | nextval('nashriyotlar_id_seq'::regclass)
+ nomi   | character varying(100) |           | not null |
+ shahar | character varying(50)  |           |          |
+Indexes:
+    "nashriyotlar_pkey" PRIMARY KEY, btree (id)
+    "nashriyotlar_nomi_key" UNIQUE CONSTRAINT, btree (nomi)
+Referenced by:
+    TABLE "kitoblar" CONSTRAINT "fk_nashriyotlar" FOREIGN KEY (nashriyot_id) REFERENCES nashriyotlar(id)
+
+
+kutubxona_db=# -- 5
+kutubxona_db=# insert into (nomi, shahar)
+kutubxona_db-# values ('Yangi Asr', 'Toshkent'), ('Bilim', 'Samarqand'), ('Ilm Ziyo', 'Buxoro');
+ERROR:  syntax error at or near "("
+LINE 1: insert into (nomi, shahar)
+                    ^
+kutubxona_db=# -- 5
+kutubxona_db=# insert into nashriyotlar(nomi, shahar)
+kutubxona_db-# values ('Yangi Asr', 'Toshkent'), ('Bilim', 'Samarqand'), ('Ilm Ziyo', 'Buxoro');
+INSERT 0 3
+kutubxona_db=# select * from nashriyotlar;
+ id |   nomi    |  shahar
+----+-----------+-----------
+  1 | Yangi Asr | Toshkent
+  2 | Bilim     | Samarqand
+  3 | Ilm Ziyo  | Buxoro
+(3 rows)
+
+
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, choq_sana, til, nashiryot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta’lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db'# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta’lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db-# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db-# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db-# ('Java Darslari', 'Sardor Qodirov', 'Ta’lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+kutubxona_db'# ';
+kutubxona_db(# );
+ERROR:  syntax error at or near "lim"
+LINE 2: values ('SQL Asoslari', 'Ali Valiyev', 'Ta'lim', 120000, 10,...
+                                                   ^
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, choq_sana, til, nashiryot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta''lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db-# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta’lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db'# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db'# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db'# ('Java Darslari', 'Sardor Qodirov', 'Ta’lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+ERROR:  syntax error at or near "lim"
+LINE 3: ('Python Boshlanish', 'Gulnoza Karimova', 'Ta'lim', 150000, ...
+                                                      ^
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, choq_sana, til, nashiryot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta''lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db-# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta''lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db-# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db-# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db-# ('Java Darslari', 'Sardor Qodirov', 'Ta’lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+kutubxona_db'# ';
+kutubxona_db(# );
+ERROR:  syntax error at or near "lim"
+LINE 6: ('Java Darslari', 'Sardor Qodirov', 'Ta'lim', 170000, 4, '20...
+                                                ^
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, choq_sana, til, nashiryot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta''lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db-# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta''lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db-# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db-# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db-# ('Java Darslari', 'Sardor Qodirov', 'Ta''lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+ERROR:  column "choq_sana" of relation "kitoblar" does not exist
+LINE 1: ...rt into kitoblar (nom, muallif, janr, narx, soni, choq_sana,...
+                                                             ^
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana, til, nashiryot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta''lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db-# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta''lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db-# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db-# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db-# ('Java Darslari', 'Sardor Qodirov', 'Ta''lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+ERROR:  column "nashiryot_id" of relation "kitoblar" does not exist
+LINE 1: ... (nom, muallif, janr, narx, soni, chop_sana, til, nashiryot_...
+                                                             ^
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, choq_sana, til, nashryot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta''lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db-# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta''lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db-# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db-# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db-# ('Java Darslari', 'Sardor Qodirov', 'Ta''lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+ERROR:  column "choq_sana" of relation "kitoblar" does not exist
+LINE 1: ...rt into kitoblar (nom, muallif, janr, narx, soni, choq_sana,...
+                                                             ^
+kutubxona_db=# -- 6
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana, til, nashriyot_id)
+kutubxona_db-# values ('SQL Asoslari', 'Ali Valiyev', 'Ta''lim', 120000, 10, '2023-01-10', 'O‘zbek', 1),
+kutubxona_db-# ('Python Boshlanish', 'Gulnoza Karimova', 'Ta''lim', 150000, 5, '2022-05-15', 'O‘zbek', 2),
+kutubxona_db-# ('Matematika 101', 'Jasur Ergashev', 'Fan', 90000, 8, '2021-09-01', 'O‘zbek', 1),
+kutubxona_db-# ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3),
+kutubxona_db-# ('Java Darslari', 'Sardor Qodirov', 'Ta''lim', 170000, 4, '2024-03-11', 'O‘zbek', 2);
+INSERT 0 5
+kutubxona_db=# select * from kitoblar;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(5 rows)
+
+
+kutubxona_db=# -- 7
+kutubxona_db=# select * from kitoblar;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(5 rows)
+
+
+kutubxona_db=# -- 8
+kutubxona_db=# select nom, narx from kitoblar;
+        nom        |   narx
+-------------------+-----------
+ SQL Asoslari      | 120000.00
+ Python Boshlanish | 150000.00
+ Matematika 101    |  90000.00
+ Ingliz Tili       | 110000.00
+ Java Darslari     | 170000.00
+(5 rows)
+
+
+kutubxona_db=# -- 9
+kutubxona_db=# select * from kitoblar where narx > 100000;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(4 rows)
+
+
+kutubxona_db=# -- 10
+kutubxona_db=# select * from kitoblar where soni < 5;
+ id |      nom      |    muallif     |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+---------------+----------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  5 | Java Darslari | Sardor Qodirov | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(1 row)
+
+
+kutubxona_db=# -- 10
+kutubxona_db=# select * from kitoblar where soni < 5;
+ id |      nom      |    muallif     |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+---------------+----------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  5 | Java Darslari | Sardor Qodirov | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(1 row)
+
+
+kutubxona_db=# -- 11
+kutubxona_db=# select * from kitoblar where janr = 'Ta''lim';
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(3 rows)
+
+
+kutubxona_db=# -- 12
+kutubxona_db=# select * from kitoblar where upper(nom) like (%SQL%);
+ERROR:  syntax error at or near "%"
+LINE 1: select * from kitoblar where upper(nom) like (%SQL%);
+                                                      ^
+kutubxona_db=# select * from kitoblar where upper(nom) like ('%SQL%');
+ id |     nom      |   muallif   |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+--------------+-------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari | Ali Valiyev | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(1 row)
+
+
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where ilike ('Ali%');
+ERROR:  function ilike(unknown) does not exist
+LINE 1: select * from kitoblar where ilike ('Ali%');
+                                     ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where muallif ilike ('%Ali%');
+ id |     nom      |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+--------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili  | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+(2 rows)
+
+
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where like ('ali%');
+ERROR:  function like(unknown) does not exist
+LINE 1: select * from kitoblar where like ('ali%');
+                                     ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where muallif like ('ali%');
+ id | nom | muallif | janr | narx | soni | chop_sana | til | nashriyot_id | yaratilgan_vaqt
+----+-----+---------+------+------+------+-----------+-----+--------------+-----------------
+(0 rows)
+
+
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where lover(muallif) like ('ali%');
+ERROR:  function lover(character varying) does not exist
+LINE 1: select * from kitoblar where lover(muallif) like ('ali%');
+                                     ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where lower(muallif) like ('ali%');
+ id |     nom      |   muallif   |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+--------------+-------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari | Ali Valiyev | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(1 row)
+
+
+kutubxona_db=# -- 13
+kutubxona_db=# select * from kitoblar where muallif ilike ('Ali%');
+ id |     nom      |   muallif   |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+--------------+-------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari | Ali Valiyev | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(1 row)
+
+
+kutubxona_db=# -- 14
+kutubxona_db=# select * from kitoblar where chop_sana > 2022;
+ERROR:  operator does not exist: date > integer
+LINE 1: select * from kitoblar where chop_sana > 2022;
+                                               ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# -- 14
+kutubxona_db=# \d kitoblar
+                                           Table "public.kitoblar"
+     Column      |            Type             | Collation | Nullable |               Default
+-----------------+-----------------------------+-----------+----------+--------------------------------------
+ id              | integer                     |           | not null | nextval('kitoblar_id_seq'::regclass)
+ nom             | character varying(100)      |           | not null |
+ muallif         | character varying(100)      |           | not null |
+ janr            | character varying(50)       |           |          |
+ narx            | numeric(10,2)               |           |          |
+ soni            | integer                     |           |          | 0
+ chop_sana       | date                        |           |          |
+ til             | character varying(30)       |           |          | 'O`zbek'::character varying
+ nashriyot_id    | integer                     |           |          |
+ yaratilgan_vaqt | timestamp without time zone |           |          | CURRENT_TIMESTAMP
+Indexes:
+    "kitoblar_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "kitoblar_narx_check" CHECK (narx > 0::numeric)
+    "kitoblar_soni_check" CHECK (soni >= 0)
+Foreign-key constraints:
+    "fk_nashriyotlar" FOREIGN KEY (nashriyot_id) REFERENCES nashriyotlar(id)
+
+
+kutubxona_db=# -- 14
+kutubxona_db=# select * from kitoblar where to_char(chop_sana, 'yyyy') > 2022;
+ERROR:  operator does not exist: text > integer
+LINE 1: ...ect * from kitoblar where to_char(chop_sana, 'yyyy') > 2022;
+                                                                ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# select * from kitoblar where to_char(chop_sana, 'YYYY') > 2022;
+ERROR:  operator does not exist: text > integer
+LINE 1: ...ect * from kitoblar where to_char(chop_sana, 'YYYY') > 2022;
+                                                                ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# -- 14
+kutubxona_db=# select to_char(chop_sana, 'YYYY') from kitoblar;
+ to_char
+---------
+ 2023
+ 2022
+ 2021
+ 2020
+ 2024
+(5 rows)
+
+
+kutubxona_db=# -- 14
+kutubxona_db=# select * from kitoblar where to_char(chop_sana, 'YYYY') > '2022';
+ id |      nom      |    muallif     |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+---------------+----------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  1 | SQL Asoslari  | Ali Valiyev    | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari | Sardor Qodirov | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(2 rows)
+
+
+kutubxona_db=# -- 15
+kutubxona_db=# select * from kitoblar order by narx;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(5 rows)
+
+
+kutubxona_db=# -- 16
+kutubxona_db=# select * from kitoblar order by chop_sana desc;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+(5 rows)
+
+
+kutubxona_db=# select * from kitoblar order by narx desc limit 3;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(3 rows)
+
+
+kutubxona_db=# select * from kitoblar limit 2 offset 2;
+ id |      nom       |     muallif      | janr |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+----------------+------------------+------+-----------+------+------------+--------+--------------+----------------------------
+  3 | Matematika 101 | Jasur Ergashev   | Fan  |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili    | Malika Tursunova | Til  | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+(2 rows)
+
+
+kutubxona_db=# -- 16
+kutubxona_db=# select * from kitoblar order by chop_sana desc;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+(5 rows)
+
+
+kutubxona_db=# -- 17
+kutubxona_db=# select * from kitoblar order by narx desc limit 3;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 120000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(3 rows)
+
+
+kutubxona_db=# -- 18
+kutubxona_db=# select * from kitoblar limit 2 offset 2;
+ id |      nom       |     muallif      | janr |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+----------------+------------------+------+-----------+------+------------+--------+--------------+----------------------------
+  3 | Matematika 101 | Jasur Ergashev   | Fan  |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili    | Malika Tursunova | Til  | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+(2 rows)
+
+
+kutubxona_db=# -- 19
+kutubxona_db=# update kitoblar set narx = 130000 where narx = 120000;
+UPDATE 1
+kutubxona_db=# -- 20
+kutubxona_db=# update kitoblar set soni = 3 where soni = 2;
+UPDATE 0
+kutubxona_db=# select * from kitoblar;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  4 | Ingliz Tili       | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 130000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(5 rows)
+
+
+kutubxona_db=# --21
+kutubxona_db=# delete table kitoblar where lower(til) = 'ingliz';
+ERROR:  syntax error at or near "table"
+LINE 1: delete table kitoblar where lower(til) = 'ingliz';
+               ^
+kutubxona_db=# --21
+kutubxona_db=# delete from kitoblar where lower(til) = 'ingliz';
+DELETE 1
+kutubxona_db=# select * from kitoblar;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 130000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(4 rows)
+
+
+kutubxona_db=# -- 22
+kutubxona_db=# select count(*) from kitoblar;
+ count
+-------
+     4
+(1 row)
+
+
+kutubxona_db=# -- 23
+kutubxona_db=# select avg(narx) from kitoblar;
+         avg
+---------------------
+ 135000.000000000000
+(1 row)
+
+
+kutubxona_db=# -- 23
+kutubxona_db=# select avg(narx) as 'Kitoblaring o''rtatcha narxi' from kitoblar;
+ERROR:  syntax error at or near "'Kitoblaring o''rtatcha narxi'"
+LINE 1: select avg(narx) as 'Kitoblaring o''rtatcha narxi' from kito...
+                            ^
+kutubxona_db=# select avg(narx) as 'Kitoblaring o`rtatcha narxi' from kitoblar;
+ERROR:  syntax error at or near "'Kitoblaring o`rtatcha narxi'"
+LINE 1: select avg(narx) as 'Kitoblaring o`rtatcha narxi' from kitob...
+                            ^
+kutubxona_db=# select avg(narx) as 'Kitoblaring ortatcha narxi' from kitoblar;
+ERROR:  syntax error at or near "'Kitoblaring ortatcha narxi'"
+LINE 1: select avg(narx) as 'Kitoblaring ortatcha narxi' from kitobl...
+                            ^
+kutubxona_db=# select avg(narx) as "Kitoblaring o'rtatcha narxi" from kitoblar;
+ Kitoblaring o'rtatcha narxi
+-----------------------------
+         135000.000000000000
+(1 row)
+
+
+kutubxona_db=# -- 24
+kutubxona_db=# \d kitoblar
+                                           Table "public.kitoblar"
+     Column      |            Type             | Collation | Nullable |               Default
+-----------------+-----------------------------+-----------+----------+--------------------------------------
+ id              | integer                     |           | not null | nextval('kitoblar_id_seq'::regclass)
+ nom             | character varying(100)      |           | not null |
+ muallif         | character varying(100)      |           | not null |
+ janr            | character varying(50)       |           |          |
+ narx            | numeric(10,2)               |           |          |
+ soni            | integer                     |           |          | 0
+ chop_sana       | date                        |           |          |
+ til             | character varying(30)       |           |          | 'O`zbek'::character varying
+ nashriyot_id    | integer                     |           |          |
+ yaratilgan_vaqt | timestamp without time zone |           |          | CURRENT_TIMESTAMP
+Indexes:
+    "kitoblar_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "kitoblar_narx_check" CHECK (narx > 0::numeric)
+    "kitoblar_soni_check" CHECK (soni >= 0)
+Foreign-key constraints:
+    "fk_nashriyotlar" FOREIGN KEY (nashriyot_id) REFERENCES nashriyotlar(id)
+
+
+kutubxona_db=# select nom as "Kitob nomi", narx from kitoblar where narx = (select min(narx) from kitoblar) or narx = (select max(narx) from kitoblar);
+   Kitob nomi   |   narx
+----------------+-----------
+ Matematika 101 |  90000.00
+ Java Darslari  | 170000.00
+(2 rows)
+
+
+kutubxona_db=# select sum(soni) as "Barcha kitoblarning jami nusxa soni" from kitoblar;
+ Barcha kitoblarning jami nusxa soni
+-------------------------------------
+                                  27
+(1 row)
+
+
+kutubxona_db=# -- 25
+kutubxona_db=# select sum(soni) as "Barcha kitoblarning jami nusxa soni" from kitoblar;
+ Barcha kitoblarning jami nusxa soni
+-------------------------------------
+                                  27
+(1 row)
+
+
+kutubxona_db=# -- 26
+kutubxona_db=# select janr as "Janr nomi", count(*) as "Kitoblar soni" from kitoblar;
+ERROR:  column "kitoblar.janr" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: select janr as "Janr nomi", count(*) as "Kitoblar soni" from...
+               ^
+kutubxona_db=# -- 26
+kutubxona_db=# select sum(soni) as "Barcha kitoblarning jami nusxa soni" from kitoblar group by janr;
+ Barcha kitoblarning jami nusxa soni
+-------------------------------------
+                                  19
+                                   8
+(2 rows)
+
+
+kutubxona_db=# -- 26
+kutubxona_db=# select janr as "Janr nomi", count(*) as "Kitoblar soni" from kitoblar group by;
+ERROR:  syntax error at or near ";"
+LINE 1: ...r nomi", count(*) as "Kitoblar soni" from kitoblar group by;
+                                                                      ^
+kutubxona_db=# select janr as "Janr nomi", count(*) as "Kitoblar soni" from kitoblar group by janr;
+ Janr nomi | Kitoblar soni
+-----------+---------------
+ Ta'lim    |             3
+ Fan       |             1
+(2 rows)
+
+
+kutubxona_db=# -- 27
+kutubxona_db=# select janr as "Janr nomi", count(*) as "Kitoblar soni" from kitoblar group by janr having count(*) > 1;
+ Janr nomi | Kitoblar soni
+-----------+---------------
+ Ta'lim    |             3
+(1 row)
+
+
+kutubxona_db=# -- 28
+kutubxona_db=# \dt
+              List of tables
+ Schema |     Name     | Type  |  Owner
+--------+--------------+-------+----------
+ public | kitoblar     | table | postgres
+ public | nashriyotlar | table | postgres
+(2 rows)
+
+
+kutubxona_db=# \d kitoblar
+                                           Table "public.kitoblar"
+     Column      |            Type             | Collation | Nullable |               Default
+-----------------+-----------------------------+-----------+----------+--------------------------------------
+ id              | integer                     |           | not null | nextval('kitoblar_id_seq'::regclass)
+ nom             | character varying(100)      |           | not null |
+ muallif         | character varying(100)      |           | not null |
+ janr            | character varying(50)       |           |          |
+ narx            | numeric(10,2)               |           |          |
+ soni            | integer                     |           |          | 0
+ chop_sana       | date                        |           |          |
+ til             | character varying(30)       |           |          | 'O`zbek'::character varying
+ nashriyot_id    | integer                     |           |          |
+ yaratilgan_vaqt | timestamp without time zone |           |          | CURRENT_TIMESTAMP
+Indexes:
+    "kitoblar_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "kitoblar_narx_check" CHECK (narx > 0::numeric)
+    "kitoblar_soni_check" CHECK (soni >= 0)
+Foreign-key constraints:
+    "fk_nashriyotlar" FOREIGN KEY (nashriyot_id) REFERENCES nashriyotlar(id)
+
+
+kutubxona_db=# \d nashriyotlar
+                                    Table "public.nashriyotlar"
+ Column |          Type          | Collation | Nullable |                 Default
+--------+------------------------+-----------+----------+------------------------------------------
+ id     | integer                |           | not null | nextval('nashriyotlar_id_seq'::regclass)
+ nomi   | character varying(100) |           | not null |
+ shahar | character varying(50)  |           |          |
+Indexes:
+    "nashriyotlar_pkey" PRIMARY KEY, btree (id)
+    "nashriyotlar_nomi_key" UNIQUE CONSTRAINT, btree (nomi)
+Referenced by:
+    TABLE "kitoblar" CONSTRAINT "fk_nashriyotlar" FOREIGN KEY (nashriyot_id) REFERENCES nashriyotlar(id)
+
+
+kutubxona_db=# -- 28
+kutubxona_db=# select
+kutubxona_db-# k.nom as "Kitob nomi",
+kutubxona_db-# k.muallif as "Kitob muallifi",
+kutubxona_db-# n.nomi as "Nashriyot nomi"
+kutubxona_db-# from kitoblar k
+kutubxona_db-# join nashriyotlar n
+kutubxona_db-# on k.nashriyot_id = n.id;
+    Kitob nomi     |  Kitob muallifi  | Nashriyot nomi
+-------------------+------------------+----------------
+ SQL Asoslari      | Ali Valiyev      | Yangi Asr
+ Matematika 101    | Jasur Ergashev   | Yangi Asr
+ Java Darslari     | Sardor Qodirov   | Bilim
+ Python Boshlanish | Gulnoza Karimova | Bilim
+(4 rows)
+
+
+kutubxona_db=# -- 29
+kutubxona_db=# select
+kutubxona_db-# n.nomi as "Nashriyot nomi",
+kutubxona_db-# count(k.*) as "Chiqarilgan kitoblar soni"
+kutubxona_db-# from nashriyotlar n
+kutubxona_db-# join kitoblar k
+kutubxona_db-# on n.id = k.nashriyot_id
+kutubxona_db-# group by n.nomi;
+ Nashriyot nomi | Chiqarilgan kitoblar soni
+----------------+---------------------------
+ Yangi Asr      |                         2
+ Bilim          |                         2
+(2 rows)
+
+
+kutubxona_db=# -- 30
+kutubxona_db=# select
+kutubxona_db-# nom as "Kitob nomi",
+kutubxona_db-# extract(chop_sana, 'year') as "Chiqarilgan sana"
+kutubxona_db-# from kitoblar;
+ERROR:  syntax error at or near ","
+LINE 3: extract(chop_sana, 'year') as "Chiqarilgan sana"
+                         ^
+kutubxona_db=# -- 30
+kutubxona_db=# select
+kutubxona_db-# nom as "Kitob nomi",
+kutubxona_db-# extract(chop_sana, 'year') as "Chiqarilgan sana"
+kutubxona_db-# from kitoblar;
+ERROR:  syntax error at or near ","
+LINE 3: extract(chop_sana, 'year') as "Chiqarilgan sana"
+                         ^
+kutubxona_db=# -- 30
+kutubxona_db=# select
+kutubxona_db-# nom as "Kitob nomi",
+kutubxona_db-# extract(chop_sana, 'year') as "Chiqarilgan sana"
+kutubxona_db-# from kitoblar;
+ERROR:  syntax error at or near ","
+LINE 3: extract(chop_sana, 'year') as "Chiqarilgan sana"
+                         ^
+kutubxona_db=# -- 30
+kutubxona_db=# select
+kutubxona_db-# nom as "Kitob nomi",
+kutubxona_db-# extract(year from chop_sana) as "Chiqarilgan sana"
+kutubxona_db-# from kitoblar;
+    Kitob nomi     | Chiqarilgan sana
+-------------------+------------------
+ Python Boshlanish |             2022
+ Matematika 101    |             2021
+ Java Darslari     |             2024
+ SQL Asoslari      |             2023
+(4 rows)
+
+
+kutubxona_db=# -- 31
+kutubxona_db=# select nom as "Kitob nomi", age(current_date, chop_sana) from kitoblar;
+    Kitob nomi     |           age
+-------------------+-------------------------
+ Python Boshlanish | 3 years 10 mons 24 days
+ Matematika 101    | 4 years 7 mons 7 days
+ Java Darslari     | 2 years 28 days
+ SQL Asoslari      | 3 years 2 mons 29 days
+(4 rows)
+
+
+kutubxona_db=# select nom as "Kitob nomi", current_date- chop_sana from kitoblar;
+    Kitob nomi     | ?column?
+-------------------+----------
+ Python Boshlanish |     1424
+ Matematika 101    |     1680
+ Java Darslari     |      758
+ SQL Asoslari      |     1184
+(4 rows)
+
+
+kutubxona_db=# select nom as "Kitob nomi", to_char(current_date - chop_sana, 'yyyy-mm-dd') from kitoblar;
+ERROR:  multiple decimal points
+kutubxona_db=# select nom as "Kitob nomi", to_char(current_date - chop_sana, "yyyy-mm-dd") from kitoblar;
+ERROR:  column "yyyy-mm-dd" does not exist
+LINE 1: ...s "Kitob nomi", to_char(current_date - chop_sana, "yyyy-mm-d...
+                                                             ^
+kutubxona_db=# select nom as "Kitob nomi", to_char(current_date - chop_sana * '1 year' from kitoblar;
+kutubxona_db(# ):
+kutubxona_db-# ;
+ERROR:  syntax error at or near "from"
+LINE 1: ...omi", to_char(current_date - chop_sana * '1 year' from kitob...
+                                                             ^
+kutubxona_db=# select nom as "Kitob nomi", current_date - chop_sana * '1 year' from kitoblar;
+ERROR:  operator does not exist: date * unknown
+LINE 1: ...ect nom as "Kitob nomi", current_date - chop_sana * '1 year'...
+                                                             ^
+HINT:  No operator matches the given name and argument types. You might need to add explicit type casts.
+kutubxona_db=# -- 31
+kutubxona_db=# select nom as "Kitob nomi", age(current_date, chop_sana) from kitoblar;
+    Kitob nomi     |           age
+-------------------+-------------------------
+ Python Boshlanish | 3 years 10 mons 24 days
+ Matematika 101    | 4 years 7 mons 7 days
+ Java Darslari     | 2 years 28 days
+ SQL Asoslari      | 3 years 2 mons 29 days
+(4 rows)
+
+
+kutubxona_db=# -- 32
+kutubxona_db=# select * from kitoblar where age(current_date, chop_sana) >= '3 years'
+kutubxona_db-# ;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 130000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(3 rows)
+
+
+kutubxona_db=# select nom, age(current_date, chop_sana) as age from kitoblar where age >= '3 years'
+kutubxona_db-# ;
+ERROR:  column "age" does not exist
+LINE 1: ...rrent_date, chop_sana) as age from kitoblar where age >= '3 ...
+                                                             ^
+kutubxona_db=# select nom, age(current_date, chop_sana) as yosh from kitoblar where yosh >= '3 years'
+kutubxona_db-# ;
+ERROR:  column "yosh" does not exist
+LINE 1: ...rent_date, chop_sana) as yosh from kitoblar where yosh >= '3...
+                                                             ^
+kutubxona_db=# select nom, age(current_date, chop_sana) from kitoblar where age(current_date, chop_sana) >= '3 years'
+kutubxona_db-# ;
+        nom        |           age
+-------------------+-------------------------
+ Python Boshlanish | 3 years 10 mons 24 days
+ Matematika 101    | 4 years 7 mons 7 days
+ SQL Asoslari      | 3 years 2 mons 29 days
+(3 rows)
+
+
+kutubxona_db=# -- 33
+kutubxona_db=# inset into (nom, muallif, jant, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+ERROR:  syntax error at or near "inset"
+LINE 1: inset into (nom, muallif, jant, narx, soni, chop_sana, nashr...
+        ^
+kutubxona_db=# -- 33
+kutubxona_db=# insert into (nom, muallif, jant, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+ERROR:  syntax error at or near "("
+LINE 1: insert into (nom, muallif, jant, narx, soni, chop_sana, nash...
+                    ^
+kutubxona_db=# -- 33
+kutubxona_db=# inset into kitoblar (nom, muallif, jant, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+ERROR:  syntax error at or near "inset"
+LINE 1: inset into kitoblar (nom, muallif, jant, narx, soni, chop_sa...
+        ^
+kutubxona_db=# insert into kitoblar (nom, muallif, jant, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+ERROR:  column "jant" of relation "kitoblar" does not exist
+LINE 1: insert into kitoblar (nom, muallif, jant, narx, soni, chop_s...
+                                            ^
+kutubxona_db=# inset into kitoblar (nom, muallif, jant, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+ERROR:  syntax error at or near "inset"
+LINE 1: inset into kitoblar (nom, muallif, jant, narx, soni, chop_sa...
+        ^
+kutubxona_db=# inset into kitoblar (nom, muallif, janr, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+ERROR:  syntax error at or near "inset"
+LINE 1: inset into kitoblar (nom, muallif, janr, narx, soni, chop_sa...
+        ^
+kutubxona_db=# -- 33
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C++', 'Max', 'Ta''lim', 200000, 63, '2024-04-08', 2);
+INSERT 0 1
+kutubxona_db=# select * from kitoblar;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  1 | SQL Asoslari      | Ali Valiyev      | Ta'lim | 130000.00 |   10 | 2023-01-10 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  6 | C++               | Max              | Ta'lim | 200000.00 |   63 | 2024-04-08 | O`zbek |            2 | 2026-04-08 19:50:14.359902
+(5 rows)
+
+
+kutubxona_db=# -- 34
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C#', 'Bekxanjon', 'Ta''lim', -200000, 63, '2024-04-08', 2);
+ERROR:  new row for relation "kitoblar" violates check constraint "kitoblar_narx_check"
+DETAIL:  Failing row contains (7, C#, Bekxanjon, Ta'lim, -200000.00, 63, 2024-04-08, O`zbek, 2, 2026-04-08 19:56:39.750425).
+kutubxona_db=# -- 35
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C#', 'Bekxanjon', 'Ta''lim', 120000, 63, '2024-04-08', 3);
+INSERT 0 1
+kutubxona_db=# delet from kitoblar where nashriyot_id = 3;
+ERROR:  syntax error at or near "delet"
+LINE 1: delet from kitoblar where nashriyot_id = 3;
+        ^
+kutubxona_db=# delete from kitoblar where nashriyot_id = 3;
+DELETE 1
+kutubxona_db=# -- 35
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana, nashriyot_id)
+kutubxona_db-# values ('C#', 'Bekxanjon', 'Ta''lim', 120000, 63, '2024-04-08', 30);
+ERROR:  insert or update on table "kitoblar" violates foreign key constraint "fk_nashriyotlar"
+DETAIL:  Key (nashriyot_id)=(30) is not present in table "nashriyotlar".
+kutubxona_db=# -- 36
+kutubxona_db=# select * from kitoblar order by nom limit 4;
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  6 | C++               | Max              | Ta'lim | 200000.00 |   63 | 2024-04-08 | O`zbek |            2 | 2026-04-08 19:50:14.359902
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101    | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+(4 rows)
+
+
+kutubxona_db=# insert into kitoblar (nom, muallif, janr, narx, soni, chop_sana,til, nashriyot_id)
+kutubxona_db-# values ('Ingliz Tili', 'Malika Tursunova', 'Til', 110000, 12, '2020-02-20', 'Ingliz', 3)
+kutubxona_db-# ;
+INSERT 0 1
+kutubxona_db=# -- 36
+kutubxona_db=# select * from kitoblar order by nom limit 4;
+ id |      nom       |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+----------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  6 | C++            | Max              | Ta'lim | 200000.00 |   63 | 2024-04-08 | O`zbek |            2 | 2026-04-08 19:50:14.359902
+ 10 | Ingliz Tili    | Malika Tursunova | Til    | 110000.00 |   12 | 2020-02-20 | Ingliz |            3 | 2026-04-08 20:01:59.787536
+  5 | Java Darslari  | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  3 | Matematika 101 | Jasur Ergashev   | Fan    |  90000.00 |    8 | 2021-09-01 | O`zbek |            1 | 2026-04-08 16:04:24.945852
+(4 rows)
+
+
+kutubxona_db=# -- 37
+kutubxona_db=# select n.nomi as "Nashriyot nomi", avg(k.narx) from kitoblar k join nashriyotlar n on k.nashriyot_id = n.id;
+ERROR:  column "n.nomi" must appear in the GROUP BY clause or be used in an aggregate function
+LINE 1: select n.nomi as "Nashriyot nomi", avg(k.narx) from kitoblar...
+               ^
+kutubxona_db=# -- 37
+kutubxona_db=# select n.nomi as "Nashriyot nomi", avg(k.narx) from kitoblar k join nashriyotlar n on k.nashriyot_id = n.id group by n.nomi;
+ Nashriyot nomi |         avg
+----------------+---------------------
+ Ilm Ziyo       | 110000.000000000000
+ Yangi Asr      | 110000.000000000000
+ Bilim          | 173333.333333333333
+(3 rows)
+
+
+kutubxona_db=# -- 37
+kutubxona_db=# select n.nomi as "Nashriyot nomi", avg(k.narx) as "Kitoblarning o'rtacha narxi" from kitoblar k join nashriyotlar n on k.nashriyot_id = n.id group by n.nomi;
+ Nashriyot nomi | Kitoblarning o'rtacha narxi
+----------------+-----------------------------
+ Ilm Ziyo       |         110000.000000000000
+ Yangi Asr      |         110000.000000000000
+ Bilim          |         173333.333333333333
+(3 rows)
+
+
+kutubxona_db=# -- 38
+kutubxona_db=# select * from kitoblar where jant = 'Ta''lim' and narx > avg(narx);
+ERROR:  column "jant" does not exist
+LINE 1: select * from kitoblar where jant = 'Ta''lim' and narx > avg...
+                                     ^
+HINT:  Perhaps you meant to reference the column "kitoblar.janr".
+kutubxona_db=# select * from kitoblar where janr = 'Ta''lim' and narx > avg(narx);
+ERROR:  aggregate functions are not allowed in WHERE
+LINE 1: ...* from kitoblar where janr = 'Ta''lim' and narx > avg(narx);
+                                                             ^
+kutubxona_db=# -- 38
+kutubxona_db=# select * from kitoblar where janr = 'Ta''lim' and narx > (select avg(narx) from kitoblar);
+ id |        nom        |     muallif      |  janr  |   narx    | soni | chop_sana  |  til   | nashriyot_id |      yaratilgan_vaqt
+----+-------------------+------------------+--------+-----------+------+------------+--------+--------------+----------------------------
+  2 | Python Boshlanish | Gulnoza Karimova | Ta'lim | 150000.00 |    5 | 2022-05-15 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  5 | Java Darslari     | Sardor Qodirov   | Ta'lim | 170000.00 |    4 | 2024-03-11 | O`zbek |            2 | 2026-04-08 16:04:24.945852
+  6 | C++               | Max              | Ta'lim | 200000.00 |   63 | 2024-04-08 | O`zbek |            2 | 2026-04-08 19:50:14.359902
+(3 rows)
+
+
+kutubxona_db=# -- 39
+kutubxona_db=# select count(*) as "2023-yilda chop etilgan kitoblarning soni" from kitoblar where extract(year from chop_sana) = 2023;
+ 2023-yilda chop etilgan kitoblarning soni
+-------------------------------------------
+                                         1
+(1 row)
+
+
+kutubxona_db=# select count(*) as "2023-yilda chop etilgan kitoblarning soni" from kitoblar where extract(year from chop_sana) = '2023';
+ 2023-yilda chop etilgan kitoblarning soni
+-------------------------------------------
+                                         1
+(1 row)
+
+
+kutubxona_db=# -- 40
+kutubxona_db=#

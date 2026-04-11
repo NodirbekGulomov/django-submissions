@@ -1,0 +1,142 @@
+postgres=# -- 1
+postgres=# create database restoran_db;
+CREATE DATABASE
+postgres=# \c restoran_db;
+You are now connected to database "restoran_db" as user "postgres".
+restoran_db=# -- 2
+restoran_db=# create table kategoriyalar (id serial primary key, nomi varchar(50) unique not null);
+CREATE TABLE
+restoran_db=# -- 3
+restoran_db=# create table taomlar (id serial primary key, nomi varchar(50) not null, narx decimal(10, 2) check (narx > 0), porsiya_soni int check (porsiya_soni >= 0), tayyorlangan_sana date, kategoriya_id int, holat varchar(20) default 'Mavjud');
+CREATE TABLE
+restoran_db=# -- 4
+restoran_db=# alter table taomlar add constraint fk_taomlar_kategoriya_id foreign key (kategoriya_id) references ketegoriya(id);
+ERROR:  relation "ketegoriya" does not exist
+restoran_db=# alter table taomlar add constraint fk_taomlar_kategoriya_id foreign key (kategoriya_id) references ketegoriyalar(id);
+ERROR:  relation "ketegoriyalar" does not exist
+restoran_db=# -- 4
+restoran_db=# alter table taomlar add constraint fk_taomlar_kategoriya_id foreign key (kategoriya_id) references kategoriyalar(id);
+ALTER TABLE
+restoran_db=# insert into kategoriyalar (nomi) values ('Milliy'), ('Fast Food'), ('Ichimlik');
+INSERT 0 3
+restoran_db=# insert into taomlar (nomi, narx, porsiya_soni, tayyorlangan_sana, kategoriya_id, holat)
+restoran_db-# values ('Osh', 35000, 20, '2024-10-01', 1, 'Mavjud'),
+restoran_db-# ('Lavash', 28000, 15, '2024-10-02', 2, 'Mavjud'),
+restoran_db-# ('Cola', 10000, 30, '2024-10-03', 3, 'Tugagan'),
+restoran_db-# ('Somsa', 12000, 25, '2024-10-04', 1, 'Mavjud'),
+restoran_db-# ('Burger', 30000, 10, '2024-10-05', 2, 'Mavjud');
+INSERT 0 5
+restoran_db=# --
+restoran_db=# -- 5
+restoran_db=# select nomi, narxi from taomlar where narxi > 20000 order by narx desc;
+ERROR:  column "narxi" does not exist
+LINE 1: select nomi, narxi from taomlar where narxi > 20000 order by...
+                     ^
+HINT:  Perhaps you meant to reference the column "taomlar.narx".
+restoran_db=# -- 5
+restoran_db=# select nomi, narx from taomlar where narx > 20000 order by narx desc;
+  nomi  |   narx
+--------+----------
+ Osh    | 35000.00
+ Burger | 30000.00
+ Lavash | 28000.00
+(3 rows)
+
+
+restoran_db=# select * from taomlar where nomi ilike('B%') or porsiya_soni > 20;
+ id |  nomi  |   narx   | porsiya_soni | tayyorlangan_sana | kategoriya_id |  holat
+----+--------+----------+--------------+-------------------+---------------+---------
+  3 | Cola   | 10000.00 |           30 | 2024-10-03        |             3 | Tugagan
+  4 | Somsa  | 12000.00 |           25 | 2024-10-04        |             1 | Mavjud
+  5 | Burger | 30000.00 |           10 | 2024-10-05        |             2 | Mavjud
+(3 rows)
+
+
+restoran_db=# -- 6
+restoran_db=# select * from taomlar where nomi ilike('B%') or porsiya_soni > 20;
+ id |  nomi  |   narx   | porsiya_soni | tayyorlangan_sana | kategoriya_id |  holat
+----+--------+----------+--------------+-------------------+---------------+---------
+  3 | Cola   | 10000.00 |           30 | 2024-10-03        |             3 | Tugagan
+  4 | Somsa  | 12000.00 |           25 | 2024-10-04        |             1 | Mavjud
+  5 | Burger | 30000.00 |           10 | 2024-10-05        |             2 | Mavjud
+(3 rows)
+
+
+restoran_db=# -- 7
+restoran_db=# select k.nomi as "Kategoriya", count(t.id) as "Taomlar soni" from kategoriyalar k inner join taomlar t on k.id = t.kategoriyalar_id group by k.nomi having count(t.id) > 1
+restoran_db-# ;
+ERROR:  column t.kategoriyalar_id does not exist
+LINE 1: ...om kategoriyalar k inner join taomlar t on k.id = t.kategori...
+                                                             ^
+HINT:  Perhaps you meant to reference the column "t.kategoriya_id".
+restoran_db=# -- 7
+restoran_db=# select k.nomi as "Kategoriya", count(t.id) as "Taomlar soni" from kategoriyalar k inner join taomlar t on k.id = t.kategoriya_id group by k.nomi having count(t.id) > 1;
+ Kategoriya | Taomlar soni
+------------+--------------
+ Milliy     |            2
+ Fast Food  |            2
+(2 rows)
+
+
+restoran_db=# -- 7
+restoran_db=# select k.nomi as "Kategoriya", count(t.id) as "Taomlar soni" from kategoriyalar k left join taomlar t on k.id = t.kategoriya_id group by k.nomi having count(t.id) > 1;
+ Kategoriya | Taomlar soni
+------------+--------------
+ Milliy     |            2
+ Fast Food  |            2
+(2 rows)
+
+
+restoran_db=# -- 8
+restoran_db=# select t.nomi, k.nomi, t.tayyorlangan_sana from taomlar t inner join kategoriyalar k on t.kategoriya_id = k.id;
+  nomi  |   nomi    | tayyorlangan_sana
+--------+-----------+-------------------
+ Osh    | Milliy    | 2024-10-01
+ Lavash | Fast Food | 2024-10-02
+ Cola   | Ichimlik  | 2024-10-03
+ Somsa  | Milliy    | 2024-10-04
+ Burger | Fast Food | 2024-10-05
+(5 rows)
+
+
+restoran_db=# -- 8
+restoran_db=# select t.nomi as "Taom", k.nomi "Kategoriya", t.tayyorlangan_sana as "Tayyorlangan sana" from taomlar t inner join kategoriyalar k on t.kategoriya_id = k.id;
+  Taom  | Kategoriya | Tayyorlangan sana
+--------+------------+-------------------
+ Osh    | Milliy     | 2024-10-01
+ Lavash | Fast Food  | 2024-10-02
+ Cola   | Ichimlik   | 2024-10-03
+ Somsa  | Milliy     | 2024-10-04
+ Burger | Fast Food  | 2024-10-05
+(5 rows)
+
+
+restoran_db=# -- 9
+restoran_db=# select * from taomlar order by tayyorlangan_sana desc limit 3;
+ id |  nomi  |   narx   | porsiya_soni | tayyorlangan_sana | kategoriya_id |  holat
+----+--------+----------+--------------+-------------------+---------------+---------
+  5 | Burger | 30000.00 |           10 | 2024-10-05        |             2 | Mavjud
+  4 | Somsa  | 12000.00 |           25 | 2024-10-04        |             1 | Mavjud
+  3 | Cola   | 10000.00 |           30 | 2024-10-03        |             3 | Tugagan
+(3 rows)
+
+
+restoran_db=# select * from taomlar order by tayyorlangan_sana desc limit 2 offset 1;
+ id | nomi  |   narx   | porsiya_soni | tayyorlangan_sana | kategoriya_id |  holat
+----+-------+----------+--------------+-------------------+---------------+---------
+  4 | Somsa | 12000.00 |           25 | 2024-10-04        |             1 | Mavjud
+  3 | Cola  | 10000.00 |           30 | 2024-10-03        |             3 | Tugagan
+(2 rows)
+
+
+restoran_db=# -- 10
+restoran_db=# delete from taomlar where holat = 'Tugagan';
+DELETE 1
+restoran_db=# select avg(narx) as "taomlarning o'rtacha narxi" from taomlar;
+ taomlarning o'rtacha narxi
+----------------------------
+         26250.000000000000
+(1 row)
+
+
+restoran_db=#
