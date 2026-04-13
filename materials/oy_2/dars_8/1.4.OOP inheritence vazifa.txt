@@ -1,0 +1,116 @@
+﻿1. Oddiy meros olish
+1. Inson nomli klass yarating.
+
+   * Unda ism va davlat atributlari bo‘lsin.
+
+      2. Oqituvchi nomli klass yarating va uni Inson klassidan meros oling.
+
+         * fan atributini qo‘shing.
+
+            3. Oqituvchi obyektini yarating va:
+
+               * ism
+
+               * davlat
+
+               * fan
+ qiymatlarini ekranga chiqaring.
+
+________________
+
+
+2. Metodni meros olish va o‘zgartirish
+                  1. Qurilma nomli klass yarating.
+
+                     * yoqish() metodi "Qurilma yoqildi" deb chiqarsin.
+
+                        2. Telefon klassini Qurilma dan meros oling.
+
+                           * yoqish() metodini "Telefon yoqildi" deb chiqadigan qilib o‘zgartiring.
+
+                              3. Noutbuk klassini Qurilma dan meros oling.
+
+                                 * yoqish() metodini "Noutbuk yoqildi" deb chiqadigan qilib o‘zgartiring.
+
+                                    4. Telefon va Noutbuk obyektlarini yaratib, yoqish() metodini chaqiring.
+
+________________
+
+
+3. Konstruktorni meros olish (super() bilan)
+                                       1. Hayvon nomli klass yarating.
+
+                                          * ism va yosh atributlari bo‘lsin.
+
+                                             2. Qush nomli klass yarating va uni Hayvon dan meros oling.
+
+                                                * ucha_oladi atributini qo‘shing.
+
+                                                   3. Qush klassining __init__ metodida super() dan foydalanib:
+
+                                                      * ism va yosh ni Hayvon dan oling.
+
+                                                         4. Qush obyektini yarating va barcha atributlarini ekranga chiqaring.
+
+________________
+
+
+4. Metodni override qilish
+                                                            1. Mahsulot nomli klass yarating.
+
+                                                               * nom va narx atributlari bo‘lsin.
+
+                                                               * narxni_ol() metodi narx ni qaytarsin.
+
+                                                                  2. ChegirmaliMahsulot klassini Mahsulot dan meros oling.
+
+                                                                     * chegirma atributini qo‘shing.
+
+                                                                     * narxni_ol() metodini o‘zgartiring, u narx - chegirma ni qaytarsin.
+
+                                                                        3. Har ikkala klassdan obyekt yarating va narxni_ol() metodini chaqiring.
+
+________________
+
+
+5. Real hayotga yaqin misol
+                                                                           1. Hisob nomli klass yarating.
+
+                                                                              * egasi va balans atributlari bo‘lsin.
+
+                                                                              * malumotni_korsat() metodi egasi va balansni chiqarsin.
+
+                                                                                 2. JamgarmaliHisob klassini Hisob dan meros oling.
+
+                                                                                    * foiz atributini qo‘shing.
+
+                                                                                       3. JamgarmaliHisob obyektini yarating va malumotni_korsat() metodini chaqiring.
+
+________________
+
+
+6. Polymorphism (oddiy)
+                                                                                          1. Shakl nomli klass yarating.
+
+                                                                                             * chiz() metodi "Shakl chizildi" deb chiqarsin.
+
+                                                                                                2. Kvadrat va Doira klasslarini Shakl dan meros oling.
+
+                                                                                                   * chiz() metodini har biri uchun boshqacha qilib o‘zgartiring.
+
+                                                                                                      3. Kvadrat va Doira obyektlarini yarating va chiz() metodini chaqiring.
+
+________________
+
+
+7. Tekshiruv savoli (fikrlash uchun)
+                                                                                                         1. Ota klassida malumot() metodi bor.
+
+                                                                                                         2. Bola klassi Ota dan meros olgan.
+
+Savollar:
+                                                                                                            * Agar Bola klassida malumot() metodi yozilmasa, qaysi metod ishlaydi?
+
+                                                                                                            * Agar Bola klassida malumot() metodi yozilsa, qaysi metod ishlaydi?
+
+(Buni kod yozib tekshirib ko‘ring.)

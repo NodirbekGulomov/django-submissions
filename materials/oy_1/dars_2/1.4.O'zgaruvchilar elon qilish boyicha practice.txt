@@ -1,0 +1,18 @@
+O'zgaruvchilar elon qilish boyicha practice
+
+1-topshiriq.
+ Quyidagi ma’lumotlar uchun o‘zgaruvchilar yarating va mos ma’lumot turidan foydalaning:
+sevimli rang
+aka-uka / opa-singillar soni
+bir kunda o‘qishga ajratiladigan soatlar
+noutbuk bor yoki yo‘qligi
+
+2-toipshiriq.
+ Quyidagi ma’lumotlar uchun o‘zgaruvchilar yarating:
+telefon modeli
+telefon narxi
+telefon xotirasi (GB da)
+telefon Android tizimida ishlaydimi yoki yo‘q
+
+
+

@@ -1,0 +1,119 @@
+﻿1. Telefon nomli class yarating.
+
+Class ichida quyidagi private field bo‘lsin:
+   * __ovoz_darajasi
+
+Talablar:
+      * ovoz_darajasi ni @property orqali olish mumkin bo‘lsin.
+
+      * @setter orqali qiymatni o‘zgartirish mumkin bo‘lsin.
+
+Shartlar:
+         * Ovoz darajasi 0 dan 100 gacha bo‘lishi kerak.
+
+         * Agar foydalanuvchi 100 dan katta yoki 0 dan kichik qiymat bersa, xatolik chiqarilsin.
+
+________________
+
+
+            2. Svetofor nomli class yarating.
+
+Class ichida private field bo‘lsin:
+               * __rang
+
+Talablar:
+                  * rang uchun @property yozing.
+
+                  * @setter orqali rangni o‘zgartirish mumkin bo‘lsin.
+
+Shart:
+                     * Rang faqat quyidagilardan biri bo‘lishi mumkin:
+
+qizil, sariq, yashil
+
+                     * Agar boshqa qiymat berilsa, xatolik chiqarilsin.
+
+________________
+
+
+                        3. Termometr nomli class yarating.
+
+Private field:
+                           * __harorat
+
+Talablar:
+                              * harorat uchun @property yozing.
+
+                              * @setter orqali qiymat o‘zgartirilganda tekshiruv bo‘lsin.
+
+Shart:
+                                 * Harorat -50 dan 50 gacha bo‘lishi kerak.
+
+                                 * Agar shu oraliqdan tashqarida qiymat berilsa, xatolik chiqsin.
+
+________________
+
+
+                                    4. Hayvon nomli abstract class yarating.
+
+Unda quyidagi abstract method bo‘lsin:
+ovoz_chiqarish()
+Undan quyidagi classlar meros olsin:
+                                       * Mushuk
+
+                                       * It
+
+Talab:
+Har bir class ovoz_chiqarish() methodini o‘zicha yozsin.
+Masalan:
+                                          * Mushuk → "Miyov"
+
+                                          * It → "Vov"
+
+________________
+
+
+                                             5. Transport nomli abstract class yarating.
+
+Unda abstract method bo‘lsin:
+harakatlanish()
+Undan quyidagi classlar meros olsin:
+                                                * Poyezd
+
+                                                * Kema
+
+Talab:
+Har bir class harakatlanish() methodini o‘zicha yozsin.
+Masalan:
+                                                   * Poyezd → "Poyezd relsda harakatlanmoqda"
+
+                                                   * Kema → "Kema suvda harakatlanmoqda"
+
+________________
+
+
+
+
+
+
+
+
+                                                      6. To‘lov nomli abstract class yarating.
+
+Unda abstract method bo‘lsin:
+tolash(summa)
+Undan quyidagi classlar meros olsin:
+                                                         * NaqdTolov
+
+                                                         * KartaTolovi
+
+Talab:
+Har bir class tolash() methodini o‘zicha yozsin va to‘lov amalga oshirilganini chiqarib bersin.
+Misol uchun chiqish natijasi quyidagicha bo‘lishi mumkin:
+                                                            * NaqdTolov uchun:
+
+"50000 so'm naqd pul orqali to'landi"
+
+                                                            * KartaTolovi uchun:
+
+"50000 so'm karta orqali to'landi"

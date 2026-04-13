@@ -1,0 +1,106 @@
+Arifemtik va taqqoslash operatorlari practice topshiriqlari
+
+Mashq 1
+a = 10
+b = 3
+
+Quyidagilarni hisoblab, print
+ qiling:
+a + b
+a - b
+a * b
+a / b
+
+
+Mashq 2
+x = 20
+y = 6
+
+//
+ (butun bo‘lish) natijasini chiqaring
+%
+ (qoldiq) natijasini chiqaring
+
+
+Mashq 3
+narxi = 12000
+soni = 3
+
+Umumiy narxni hisoblang
+Natijani jami_narxi
+ o‘zgaruvchisiga saqlab chiqaring
+
+
+Mashq 4
+a = 2
+
+a
+ ning ikkinchi darajasini hisoblang
+a
+ ning uchinchi darajasini hisoblang
+
+
+Mashq 5
+a = 5
+b = 8
+
+Quyidagilarni print
+ qiling:
+a > b
+a < b
+a == b
+
+
+Mashq 6
+yosh = 18
+
+yosh 18 ga tengmi? Ekranga True yoki False chiqishi kerak
+yosh 18 dan katta yoki tengmi? Ekranga True yoki False chiqishi kerak
+
+
+Mashq 7
+x = 10
+y = 10
+
+x va y tengmi? Ekranga True yoki False chiqishi kerak
+x va y teng emasmi? Ekranga True yoki False chiqishi kerak
+
+
+Mashq 8
+a = 7
+b = 2
+
+a + b
+ 10 dan kattami? Ekranga True yoki False chiqishi kerak
+a * b
+ 15 dan kichikmi? Ekranga True yoki False chiqishi kerak
+
+
+Mashq 9
+uzunlik = 9 
+eni = 4
+
+To‘rtburchak yuzasini hisoblang, Ekranga yuzasi chiqsin, yuza eni va uzunligini ko'paytirb topiladi.
+Yuzasi 30 dan katta yoki yo‘q? Ekranga agar 30dan katta bo'lsa True aks holda False chop etilsin
+
+
+
+Mashq 10
+x = 15
+
+x juftmi yoki toqmi? (%
+ operatoridan foydalaning). Agar 2 ga bo'lganda qoldiq 1 chiqsa toq son, nol chiqsa juft son boladi. Ekranga toq bolsa bolsa False, juft bo'lsa True chop etilsin.
+
+
+Mashq 11
+a = 12
+b = 4
+
+a soni b soniga bo‘linadimi? (%
+) Agar a ni b ga bo'lganda nol qoldiq qolsa bo'linadi.
+Natija True
+ yoki False
+ bo‘lib chiqsin
+
+
+

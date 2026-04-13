@@ -1,0 +1,108 @@
+﻿1. Lug‘atni o‘qish va chiqarish
+Quyidagi lug‘at berilgan:
+prices = {"apple": 5000, "banana": 3000, "orange": 4000}
+Har bir mahsulotni quyidagi formatda chiqaring:
+Mahsulot: apple, Narx: 5000
+________________
+
+
+2. Lug‘at yaratish va yangilash
+Bo‘sh lug‘at yarating.
+3 ta davlat va ularning poytaxtini qo‘shing.
+Agar davlat nomi "Uzbekistan" bo‘lsa, uning poytaxtini "Tashkent" qilib yangilang.
+________________
+
+
+3. Shart bilan o‘chirish
+Quyidagi lug‘at berilgan:
+scores = {"Ali": 45, "Vali": 78, "Gulnoza": 90, "Hasan": 50}
+50 dan kichik ball olganlarni lug‘atdan o‘chiring.
+________________
+
+
+4. Qiymatlarni o‘zgartirish
+Quyidagi lug‘at berilgan:
+ages = {"Ali": 20, "Vali": 25, "Gulnoza": 19}
+Har bir yoshga 1 qo‘shib, yangi lug‘at hosil qiling.
+________________
+
+
+5. Faqat kalitlar bilan ishlash
+Quyidagi lug‘atdan faqat barcha kalitlarni list ko‘rinishida chiqaring:
+car_prices = {"BMW": 20000, "Audi": 22000, "Tesla": 30000}
+________________
+
+
+6. Filtrlab yangi lug‘at yaratish
+Quyidagi lug‘at berilgan:
+products = {"pen": 2000, "book": 15000, "bag": 80000, "phone": 1200000}
+Narxi 50 000 dan yuqori bo‘lgan mahsulotlardan yangi lug‘at yarating.
+________________
+
+
+7. Qiymat bo‘yicha saralash
+Quyidagi lug‘atni narx bo‘yicha kamayish tartibida chiqaring:
+items = {"A": 10, "B": 5, "C": 20, "D": 15}
+________________
+
+
+8. List ichidagi qiymatlar bilan ishlash
+Quyidagi lug‘at berilgan:
+marks = {"Ali": [70, 80, 90], "Vali": [60, 75, 85], "Gulnoza": [90, 95, 100]}
+Har bir o‘quvchining eng katta bahosini topib, yangi lug‘atga saqlang.
+________________
+
+
+9. List → dict o‘zgartirish
+Quyidagi ro‘yxat berilgan:
+people = [
+   {"name": "Ali", "city": "Tashkent"},
+   {"name": "Vali", "city": "Samarkand"},
+   {"name": "Gulnoza", "city": "Bukhara"}
+]
+Quyidagi ko‘rinishda lug‘at hosil qiling:
+{"Ali": "Tashkent", "Vali": "Samarkand", "Gulnoza": "Bukhara"}
+________________
+
+
+10. Nested dict bilan ishlash
+Quyidagi lug‘at berilgan:
+users = {
+   "Ali": {"age": 25, "salary": 3000},
+   "Vali": {"age": 30, "salary": 4000},
+   "Gulnoza": {"age": 22, "salary": 3500}
+}
+Har bir foydalanuvchini quyidagi formatda chiqaring:
+Ali: age=25, salary=3000
+________________
+
+
+11. Nested dict + hisoblash
+Yuqoridagi users lug‘atidan faqat salary larni olib, yangi lug‘at hosil qiling:
+{"Ali": 3000, "Vali": 4000, "Gulnoza": 3500}
+________________
+
+
+12. Teskari lug‘at yaratish
+Quyidagi lug‘at berilgan:
+colors = {"red": "#FF0000", "green": "#00FF00", "blue": "#0000FF"}
+Qiymatlarni kalitga, kalitlarni qiymatga aylantiring.
+________________
+
+
+13. Juft va toq qiymatlar
+Quyidagi lug‘at berilgan:
+numbers = {"a": 10, "b": 15, "c": 20, "d": 25}
+Juft qiymatlilarni alohida lug‘atga, toqlarni boshqa lug‘atga ajrating.
+________________
+
+
+14. Murakkab kombinatsiya
+Quyidagi lug‘at berilgan:
+data = {
+   "Ali": {"scores": [70, 80, 90]},
+   "Vali": {"scores": [60, 75, 85]},
+   "Gulnoza": {"scores": [90, 95, 100]}
+}
+Har bir o‘quvchining o‘rtacha bahosini hisoblab, quyidagi ko‘rinishda yangi lug‘at hosil qiling:
+{"Ali": 80, "Vali": 73.3, "Gulnoza": 95}

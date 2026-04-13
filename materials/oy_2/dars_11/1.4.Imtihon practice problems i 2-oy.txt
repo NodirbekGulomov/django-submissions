@@ -1,0 +1,491 @@
+﻿Listga oid masalalar toplami
+1-masala
+Quyidagi sonlar ro‘yxati berilgan:
+sonlar = [1, 2, 3, 4, 5, 6]
+List comprehension yordamida har bir sonni 2 ga ko‘paytirib yangi ro‘yxat yarating.
+Natija:
+[2, 4, 6, 8, 10, 12]
+________________
+
+
+2-masala
+Quyidagi ro‘yxat berilgan:
+sonlar = [4, 7, 10, 13, 16]
+List comprehension yordamida har bir sonning kvadratidan iborat yangi ro‘yxat yarating.
+________________
+
+
+3-masala
+Quyidagi ro‘yxat berilgan:
+sonlar = [3, 8, 12, 5, 20, 7]
+List comprehension yordamida faqat 10 dan katta sonlarni yangi ro‘yxatga oling.
+Natija:
+[12, 20]
+________________
+
+
+4-masala
+Quyidagi ro‘yxat berilgan:
+sonlar = [5, 6, 7, 8, 9, 10]
+List comprehension yordamida faqat juft sonlardan iborat ro‘yxat yarating.
+________________
+
+
+5-masala
+Quyidagi ro‘yxat berilgan:
+sonlar = [2, 3, 4, 5, 6]
+List comprehension yordamida faqat toq sonlarning kvadratini yangi ro‘yxatga oling.
+Masalan natija:
+[9, 25]
+________________
+
+
+6-masala
+Quyidagi so‘zlar ro‘yxati berilgan:
+sozlar = ["olma", "anor", "uzum", "banan"]
+List comprehension yordamida har bir so‘zning uzunligini yangi ro‘yxatga joylang.
+Natija:
+[4, 4, 4, 5]
+________________
+
+
+7-masala
+Quyidagi ro‘yxat berilgan:
+sozlar = ["ali", "vali", "sami"]
+List comprehension yordamida har bir so‘zni katta harflarga o‘tkazib yangi ro‘yxat yarating.
+Natija:
+["ALI", "VALI", "SAMI"]
+________________
+
+
+8-masala
+Quyidagi ro‘yxat berilgan:
+sonlar = [1, 2, 3, 4, 5]
+List comprehension yordamida har bir son uchun "Son: X" ko‘rinishidagi stringlar ro‘yxatini yarating.
+Natija:
+["Son: 1", "Son: 2", "Son: 3", "Son: 4", "Son: 5"]
+________________
+
+
+9-masala
+Quyidagi ro‘yxat berilgan:
+sonlar = [10, 17, 20, 22, 30]
+List comprehension yordamida 5 ga bo‘linadigan sonlardan iborat ro‘yxat yarating.
+________________
+
+
+10-masala
+Quyidagi ro‘yxat berilgan:
+sozlar = ["python", "java", "go", "javascript"]
+List comprehension yordamida uzunligi 5 dan katta bo‘lgan so‘zlarni yangi ro‘yxatga oling.
+Natija:
+["python", "javascript"]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Dictionaryga oid masalalar toplami
+
+
+1-masala
+Quyidagi dictionary berilgan:
+talabalar = {
+   "Ali": 85,
+   "Vali": 72,
+   "Sami": 90
+}
+Kod yozing:
+* Har bir talaba va uning ballini ekranga chiqaring.
+
+Natija masalan:
+Ali 85
+Vali 72
+Sami 90
+________________
+
+
+2-masala
+Quyidagi dictionary berilgan:
+narxlar = {
+   "olma": 5000,
+   "banan": 12000,
+   "anor": 15000
+}
+Kod yozing:
+   * Faqat 10000 dan qimmat mahsulotlarni ekranga chiqaring.
+
+Natija masalan:
+banan
+anor
+________________
+
+
+3-masala
+Quyidagi dictionary berilgan:
+talabalar = {
+   "Ali": 80,
+   "Vali": 45,
+   "Sami": 70,
+   "Lola": 92
+}
+Kod yozing:
+      * 60 dan yuqori ball olgan talabalarni ekranga chiqaring.
+
+Natija masalan:
+Ali
+Sami
+Lola
+________________
+
+
+4-masala
+Quyidagi ro‘yxat berilgan:
+mevalar = ["olma", "banan", "anor", "uzum"]
+Shu ro‘yxatdan foydalanib dictionary yarating.
+         * key → meva nomi
+
+         * value → mevaning uzunligi
+
+Natija masalan:
+{
+"olma": 4,
+"banan": 5,
+"anor": 4,
+"uzum": 4
+}
+________________
+
+
+5-masala
+Quyidagi dictionary berilgan:
+telefonlar = {
+   "Ali": "998901234567",
+   "Vali": "998931112233"
+}
+Kod yozing:
+            * Dictionaryga yangi element qo‘shing:
+
+"Sami": "998941234567"
+Keyin dictionaryni ekranga chiqaring.
+________________
+
+
+6-masala
+Quyidagi dictionary berilgan:
+mahsulotlar = {
+   "olma": 5000,
+   "banan": 12000,
+   "anor": 15000,
+   "uzum": 8000
+}
+Kod yozing:
+               * Eng qimmat mahsulotni toping.
+
+Natija masalan:
+Eng qimmat mahsulot: anor
+________________
+
+
+7-masala
+Quyidagi dictionary berilgan:
+talabalar = {
+   "Ali": 78,
+   "Vali": 82,
+   "Sami": 65
+}
+Kod yozing:
+                  * Barcha ballarni 10 ga oshiring.
+
+Natija masalan:
+{
+"Ali": 88,
+"Vali": 92,
+"Sami": 75
+}
+________________
+
+
+8-masala
+Quyidagi dictionary berilgan:
+davlatlar = {
+   "Uzbekiston": "Toshkent",
+   "Qozogiston": "Astana",
+   "Turkiya": "Ankara"
+}
+Kod yozing:
+                     * Faqat davlat nomlarini chiqaring.
+
+Natija:
+Uzbekiston
+Qozogiston
+Turkiya
+________________
+
+
+9-masala
+Quyidagi dictionary berilgan:
+mevalar = {
+   "olma": 10,
+   "banan": 5,
+   "anor": 8
+}
+Kod yozing:
+                        * Barcha miqdorlarni qo‘shib, jami nechta meva borligini toping.
+
+Natija:
+Jami mevalar soni: 23
+________________
+
+
+10-masala
+Quyidagi dictionary berilgan:
+ballar = {
+   "Ali": 85,
+   "Vali": 50,
+   "Sami": 72,
+   "Lola": 40
+}
+Yangi dictionary yarating:
+                           * Faqat 60 dan yuqori ball olgan talabalar bo‘lsin.
+
+Natija masalan:
+{
+"Ali": 85,
+"Sami": 72
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+OOP ga oid masalalar toplami
+1-masala
+Talaba nomli class yarating.
+Classda quyidagi fieldlar bo‘lsin:
+                              * ism
+
+                              * yosh
+
+tanishtir() nomli method yozing.
+Natija masalan:
+Mening ismim Ali, yoshim 20 da
+Keyin bitta Talaba object yarating va methodni chaqiring.
+________________
+
+
+2-masala
+Telefon nomli class yarating.
+Fieldlar:
+                                 * model
+
+                                 * narx
+
+malumot() nomli method yozing.
+Natija masalan:
+Model: iPhone 13
+Narx: 1200
+________________
+
+
+3-masala
+Avtomobil nomli class yarating.
+Fieldlar:
+                                    * model
+
+                                    * tezlik
+
+tezlash() nomli method yozing.
+U har safar chaqirilganda tezlikni 10 ga oshirsin va yangi tezlikni chiqarsin.
+Masalan:
+Tezlik: 70
+Tezlik: 80
+________________
+
+
+4-masala (Encapsulation)
+BankHisob nomli class yarating.
+Private field yarating:
+__balans
+Methodlar:
+                                       * pul_qosh(amount)
+
+                                       * balans_kor()
+
+Natija masalan:
+Pul qo'shildi
+Balans: 150000
+________________
+
+
+5-masala
+Kitob nomli class yarating.
+Fieldlar:
+                                          * nomi
+
+                                          * muallif
+
+                                          * narx
+
+malumot() methodi quyidagicha chiqarsin:
+Kitob: Atomic Habits
+Muallif: James Clear
+Narx: 120000
+________________
+
+
+6-masala (Inheritance)
+Hayvon nomli class yarating.
+Unda method bo‘lsin:
+ovoz()
+Keyin undan meros olgan classlar yarating:
+                                             * It
+
+                                             * Mushuk
+
+ovoz() methodi quyidagicha ishlasin:
+It -> Vov vov
+Mushuk -> Miyov
+________________
+
+
+7-masala (Polymorphism)
+Transport nomli class yarating.
+Method:
+harakatlan()
+Keyin quyidagi classlar yarating:
+                                                * Mashina
+
+                                                * Velosiped
+
+harakatlan() methodi har bir classda turlicha natija chiqarsin.
+Masalan:
+Mashina yo'lda harakatlanmoqda
+Velosiped pedal bilan harakatlanmoqda
+________________
+
+
+8-masala (Encapsulation + Property)
+Mahsulot nomli class yarating.
+Private field:
+__narx
+@property orqali narxni o‘qish mumkin bo‘lsin.
+setter orqali narxni o‘zgartirish mumkin bo‘lsin.
+Shart:
+                                                   * narx manfiy bo‘lmasin
+
+________________
+
+
+9-masala (Dunder Method)
+Talaba nomli class yarating.
+Fieldlar:
+                                                      * ism
+
+                                                      * yosh
+
+__str__() method yozing.
+Natija masalan:
+Talaba: Ali, 20 yoshda
+________________
+
+
+10-masala (Class Method)
+Talaba nomli class yarating.
+Class variable yarating:
+talabalar_soni
+Har safar yangi object yaratilganda bu son oshib borsin.
+Class method yozing:
+talabalar_soni_kor()
+Natija masalan:
+Jami talabalar soni: 3
+
+
+
+
+
+
+
+
+11-masala
+Xabar nomli abstrakt class yarating.
+Unda method bo‘lsin:
+yubor()
+Undan meros olgan classlar:
+                                                         * Email
+
+                                                         * SMS
+
+Natija masalan:
+Email yuborildi
+SMS yuborildi
+12-masala
+Media nomli abstrakt class yarating.
+Method:
+play()
+Undan meros olgan classlar:
+                                                            * Audio
+
+                                                            * Video
+
+Natija masalan:
+Audio ijro etilmoqda
+Video ijro etilmoqda

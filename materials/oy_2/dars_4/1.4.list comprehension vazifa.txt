@@ -1,0 +1,69 @@
+﻿1. Musbat sonlarni ajratish
+Random 15 ta sonli list yarating (manfiy ham bo‘lsin).
+Faqat musbat sonlardan iborat yangi list hosil qiling.
+________________
+
+
+2. Juft sonlarni 3 ga ko‘paytirish
+1 dan 40 gacha sonlar listini yarating.
+Faqat juft sonlarni 3 ga ko‘paytirib, yangi listga saqlang.
+________________
+
+
+3. Ismlarni uzunligiga qarab filterlash
+Foydalanuvchidan 6 ta ism kiriting.
+Faqat 4 harfdan uzun ismlarni yangi listga saqlang.
+________________
+
+
+4. Kvadratlar ichidan kattalarini olish
+1 dan 20 gacha sonlar listini yarating.
+Har bir sonning kvadratini hisoblang va
+faqat 100 dan katta kvadratlarni yangi listga joylashtiring.
+________________
+
+
+5. Index asosida o‘zgartirish
+Random 10 ta sonli list yarating.
+Faqat toq indeksdagi elementlarni 2 ga ko‘paytirib yangi list hosil qiling.
+________________
+
+
+6. So‘zlarni katta harfga o‘tkazish va filterlash
+Foydalanuvchidan 5 ta so‘z kiriting.
+Faqat "a" harfi bor so‘zlarni katta harfga (upper) o‘tkazib yangi listga saqlang.
+________________
+
+
+7. Sonlarni kategoriyaga ajratish
+Random 12 ta sonli list yarating.
+Ikki alohida list hosil qiling:
+* juft sonlar
+
+* toq sonlar
+
+________________
+
+
+8. Formatlangan natija chiqarish
+Random 7 ta sonli list yarating.
+Har bir element uchun quyidagi formatda yangi list yarating:
+"Son: 5, Kvadrati: 25"
+________________
+
+
+9. O‘rtacha qiymatdan katta elementlar
+Random 10 ta sonli list yarating.
+Listning o‘rtacha qiymatini hisoblang.
+Faqat o‘rtacha qiymatdan katta sonlarni yangi listga saqlang.
+________________
+
+
+10. Bir nechta transformatsiya
+1 dan 25 gacha sonlar listini yarating.
+Quyidagilarni bajaring:
+   * faqat 5 ga bo‘linadigan sonlarni oling
+
+   * ularni kvadratga oshiring
+
+   * natijani yangi listga saqlang

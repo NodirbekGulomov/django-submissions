@@ -1,0 +1,94 @@
+﻿Quyidagi topshiriqlarni @property va setter yordamida bajaringlar:
+
+3. Mahsulot Narxi (Product Price)
+* Klass: Product
+
+* private field: __price
+
+* @property bilan narxni olish
+
+* @setter bilan narx faqat musbat bo‘lishi va maksimum 10000 dan oshmasligi kerak
+
+________________
+
+
+4. Uy manzili (Address)
+   * Klass: Address
+
+   * private fieldlar: __street, __city, __zipcode
+
+   * @property bilan to‘liq manzilni olish
+
+   * @setter bilan zipcode faqat raqam bo‘lishi kerak
+
+________________
+
+
+5. Film Reytingi (Movie Rating)
+      * Klass: Movie
+
+      * private field: __rating
+
+      * @property bilan ratingni olish
+
+      * @setter bilan rating 1–5 oralig‘ida bo‘lishi kerak
+
+________________
+
+
+6. Telefon Batareyasi (Battery)
+         * Klass: Phone
+
+         * private field: __battery_level (0–100)
+
+         * @property bilan batareya darajasini olish
+
+         * @setter bilan faqat 0–100 oralig‘ida o‘zgartirish mumkin
+
+________________
+
+
+7. Oylik Xarajatlar (MonthlyBudget)
+            * Klass: Budget
+
+            * private field: __expenses (dictionary)
+
+            * @property bilan barcha xarajatlarni ko‘rish
+
+            * @setter bilan yangi xarajat qo‘shish, faqat musbat raqamlar
+
+________________
+
+
+8. O‘quvchi Holati (StudentStatus)
+               * Klass: Student
+
+               * private field: __status ("active", "inactive")
+
+               * @property bilan statusni olish
+
+               * @setter bilan status faqat "active" yoki "inactive" bo‘lishi kerak
+
+________________
+
+
+9. Kitob Sharhlari (Book Reviews)
+                  * Klass: Book
+
+                  * private field: __reviews (list)
+
+                  * @property bilan barcha sharhlarni olish
+
+                  * @setter bilan faqat 5 ta belgi bo‘lmagan bo‘sh sharhlar qabul qilinmasin
+
+________________
+
+
+10. Sportchi Ballari (Athlete Score)
+                     * Klass: Athlete
+
+                     * private field: __score
+
+                     * @property bilan score olish
+
+                     * @setter bilan score 0 dan 100 gacha bo‘lishi va faqat integer bo‘lishi kerak

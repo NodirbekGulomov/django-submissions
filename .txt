@@ -1,0 +1,60 @@
+Senga havolalarni quyidagi formatda beryabman.
+a.b.c.havola
+a - bu oy raqami,
+b - bu dars raqami,
+c - bu darsdagi material raqami.
+
+Shular orqali qaysi folderga yuklashni o'zing aniqlab olasan.
+Harbir havoladagi ma'lumotlarni quyidagi formatlarda yuklab ol.
+n = c
+n.1.material_nomi.docx
+n.2.material_nomi.pdf
+n.3.material_nomi.odt
+n.4.material_nomi.txt
+n.5.material_nomi.rtf
+n.6.material_nomi.html zipped
+n.7.material_nomi.epub
+n.8.material_nomi.md
+
+Barcha formatda yuklab ol birorta format ham qolib ketmasin.
+1.01.1.https://docs.google.com/document/d/1sDAzi2kaBhu8HjIHUuCpgxV53y-uugMI_CyYf_02Vg4/edit?usp=sharing
+1.02.1.https://telegra.ph/Ozgaruvchilar-elon-qilish-boyicha-practice-01-17
+1.02.2.https://telegra.ph/Arifemtik-va-taqqoslash-operatorlari-practice-topshiriqlari-01-17
+1.02.3.https://telegra.ph/F-string-mavzusiga-oid-practice-questionlar-01-18
+1.02.4.https://docs.google.com/document/d/1UeOjFxoOnAlpFM_3bLpgxKTewO8azzD1whATByx7-bc/edit?tab=t.0
+1.03.1.https://docs.google.com/document/d/1UeOjFxoOnAlpFM_3bLpgxKTewO8azzD1whATByx7-bc/edit?tab=t.0
+1.04.1.https://docs.google.com/document/d/14Lk7Pk0kts-hQ30Ki2hexgjfTnij0_hsN2JaArKTHPA/edit?usp=sharing
+1.05.1.https://docs.google.com/document/d/14VyNeGQQZTwgAJlQo1cX1cwJCcNvb9BMF6vyah4EtaI/edit?usp=sharing
+1.06.1.https://docs.google.com/document/d/1ZkqcckAH-R5Wr8ysYr-vocD8BCgJdNQ1X75BBsnqmgw/edit?usp=sharing
+1.07.1.https://docs.google.com/document/d/1yieVYb1iyQTfbRNVO-aDRA7Q_y-9nNrwjUV3meklcMA/edit?usp=sharing
+1.08.1.https://docs.google.com/document/d/1KnltvfNgZA8F4QTwBWfP0PnEZVSif7MWFKrhtejpN2w/edit?usp=sharing
+1.09.1.https://docs.google.com/document/d/1EPKVj-WE8kZRCOeVOkOR9mWZnI-Jf3xAEYVjJU9vnT4/edit?usp=sharing
+1.10.1.https://docs.google.com/document/d/1HvU5e5QJubn6gajdV57-Sc2DYFDTQqN10vSAgUOzgsI/edit?usp=sharing
+1.11.1.https://docs.google.com/document/d/16Q1zMVuXBABY-i3ldWalclVweXNMdHNl8CJi_l15KUc/edit?tab=t.0
+1.12.1.https://docs.google.com/document/d/1NojC4Ft_GyoOkT-wLAAu_0YuG1OgZ0baiEFXIEB2L9E/edit?usp=sharing
+
+2.01.1.https://docs.google.com/document/d/1toUhzov2TskX3TAs_peIGjU21OmoGODgE4wvXMQkGsE/edit?usp=sharing
+2.02.1.null
+2.03.1.null
+2.04.1.https://docs.google.com/document/d/1ObOLdFbqLnQjc3Gixhv99GMxEsnv9lc2oPLXz1nrwBk/edit?usp=sharing
+2.05.1.https://docs.google.com/document/d/1gp66gvfb8LJZbE1NCxQpIIdAcMkZIDkKt5Sx8OzcmLo/edit?usp=sharing
+2.06.1.https://docs.google.com/document/d/1wpIgMx0fcDFSv77kDDzaO5qXVsdmYswnoQCJFJuIiXg/edit?usp=sharing
+2.07.1.https://docs.google.com/document/d/1gIkBVTLIBngQ-ObIN0MTPjmPzufSvJgcKb9WAT115O8/edit?usp=sharing
+2.08.1.https://docs.google.com/document/d/1Lma6QrODRwNcD7Nlig4m-HG2uINM5GHU4B8h-GtZuWQ/edit?usp=sharing
+2.09.1.https://docs.google.com/document/d/1bKJDTXgz7YkjDTv871c8Ky0lZKT8Mx51Bug5cK35JTc/edit?usp=sharing
+2.10.1.https://docs.google.com/document/d/1bKJDTXgz7YkjDTv871c8Ky0lZKT8Mx51Bug5cK35JTc/edit?usp=sharing
+2.11.1.https://docs.google.com/document/d/1AOB57PyIetdw4hwtyuRxao_1yT0s_gyYrV_HBg7dyew/edit?usp=sharing
+2.12.1.https://docs.google.com/document/d/1qLopDP2uVu8GqHIdpE47a_4GsULHFxb-HV1oA4pjsag/edit?usp=sharing
+
+3.01.1.null
+3.02.1.https://docs.google.com/document/d/1oW44nuqWgiTSRPUE4BOykeQzVbnLFPew2yfLmXuHKHE/edit?usp=sharing
+3.03.1.https://docs.google.com/document/d/1Z5X5ULT_pgX3WrNrqGgDm27tI6uacErUwA2ZRPwY94E/edit?usp=sharing
+3.04.1.https://docs.google.com/document/d/1SCKISrIN0Uy2FzSYT_DdEU0tzvNsglPVUO1d43CC-zs/edit?usp=sharing
+3.05.1.https://docs.google.com/document/d/17Qx7GLyWhOVVFiScPN1GumXCQhoYMKI_JdQdu_k2vlI/edit?usp=sharing
+3.06.1.https://docs.google.com/document/d/1hrxsW5YR-7rRUhs4VnWAvUZJXWoATRFw9lWlEdc-LaI/edit?usp=sharing
+3.07.1.https://docs.google.com/document/d/109iNFbrmoofZPMwbBmSyY_mUh-WEDyhW5WK4XW6gyh0/edit?usp=sharing
+3.08.1.https://docs.google.com/document/d/1cJWsy8fUPhm8_3o_MfTzaCbIatUmQKquv8-Ct2m9oPI/edit?usp=sharing
+3.09.1.https://docs.google.com/document/d/1vMrEhh63qkqowDKqfkrTesIOdXGuEBPbF1SEPgYNZ58/edit?usp=sharing
+3.10.1.https://docs.google.com/document/d/1W-AcwGt5FOvbrSWF-nxwD6hq8md-_3afJJMDhcc50CI/edit?usp=sharing
+3.11.1.https://docs.google.com/document/d/1XtOak2ax126qyozoPURvJjdJNOj1BOB_X4HRfLDjt0E/edit?usp=sharing
+3.12.1.https://docs.google.com/document/d/1weTNHFDTF7fKTUh0wEyPQXVLMLc2iNJ05GP3UZ1Udm0/edit?usp=sharing

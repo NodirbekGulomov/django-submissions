@@ -1,0 +1,29 @@
+﻿1.  universitet_db nomli database yarating va unga ulang.
+2. fakultetlar nomli jadval yarating, unda quyidagi ustunlar bo‘lsin:
+   * id SERIAL PRIMARY KEY
+   * nomi VARCHAR(50) UNIQUE NOT NULL
+3. talabalar nomli jadval yarating, unda quyidagi ustunlar bo‘lsin:
+   * id SERIAL PRIMARY KEY
+   * ism VARCHAR(50) NOT NULL
+   * yosh INT CHECK (yosh > 0)
+   * kontrakt DECIMAL(10,2) CHECK (kontrakt > 0)
+   * qabul_sana DATE
+   * fakultet_id INT
+   * holat VARCHAR(20) DEFAULT 'Faol'
+4. talabalar jadvalidagi fakultet_id ustuniga FOREIGN KEY qo‘shing va u fakultetlar(id) ga bog‘lansin. So‘ng quyidagi ma’lumotlarni kiriting:
+   * fakultetlar: ('Dasturlash'), ('Iqtisod'), ('Matematika')
+   * talabalar:
+      * ('Ali', 20, 12000000, '2024-09-01', 1, 'Faol')
+      * ('Vali', 22, 10000000, '2024-09-03', 2, 'Faol')
+      * ('Gul', 19, 9000000, '2024-09-05', 1, 'Faol')
+      * ('Sardor', 21, 11000000, '2024-09-07', 3, 'Akadem')
+      * ('Madina', 20, 13000000, '2024-09-10', 2, 'Faol')
+5. kontrakti 10000000 dan katta bo‘lgan talabalarni ism, kontrakt bilan chiqaring va kontrakt bo‘yicha kamayish tartibida saralang. (10 ball)
+6. ismi "A" harfi bilan boshlanadigan yoki yoshi 20 bo‘lgan talabalarni toping. (10 ball)
+7. fakultetlar kesimida nechta talaba borligini GROUP BY orqali chiqaring va faqat 1 tadan ko‘p talaba bor fakultetlarni HAVING bilan qoldiring. (25 ball)
+8. talabalar va fakultetlar jadvalini INNER JOIN qilib, talaba ismi, fakultet nomi va qabul_sana ni chiqaring. (15 ball)
+9. oxirgi qabul qilingan 3 ta talabani LIMIT yordamida chiqaring, keyin 1 tasini tashlab keyingi 2 tasini OFFSET bilan chiqaring. (10 ball)
+10. "Akadem" holatdagi talabalarni o‘chirib tashlang, so‘ng qolgan talabalar bo‘yicha o‘rtacha kontrakt summasini AVG bilan hisoblang. (10 ball)
+
+
+Boshidagi 4 ta savolga jami 20 ball beriladi. Qolgan 5-savoldan boshlab 10-savolgacha agar boshidagi 4 ta savol toliq bajarilgan bolsa keyin ball beriladi!
